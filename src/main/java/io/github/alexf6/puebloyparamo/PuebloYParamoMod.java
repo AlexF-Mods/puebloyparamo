@@ -8,7 +8,6 @@ import io.github.alexf6.puebloyparamo.menu.ModMenus;
 import io.github.alexf6.puebloyparamo.network.ModNetworking;
 import io.github.alexf6.puebloyparamo.recipe.OllaRecipeRegistry;
 import io.github.alexf6.puebloyparamo.sound.ModSounds;
-import io.github.alexf6.puebloyparamo.worldgen.ModWorldgen;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -16,8 +15,8 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Punto de entrada principal de Pueblo y Páramo.
- * Registra bloques coloniales y de páramo, entidades de asiento, olla de barro,
- * picó con discos musicales, recetas y generación natural de frailejones.
+ * Registra bloques coloniales y de pueblo, entidades de asiento, olla de barro,
+ * picó con discos musicales y recetas.
  */
 public class PuebloYParamoMod implements ModInitializer {
 
@@ -35,7 +34,6 @@ public class PuebloYParamoMod implements ModInitializer {
         ModItems.init();
         ModNetworking.initServer();
         OllaRecipeRegistry.init();
-        ModWorldgen.init();
         LOGGER.info("Pueblo y Páramo inicializado correctamente.");
     }
 

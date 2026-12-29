@@ -18,7 +18,7 @@ class OllaLogicTest {
             new RecipeSpec(
                     "aguapanela",
                     List.of(
-                            IngredientGroup.of("puebloyparamo:agua_pura"),
+                            IngredientGroup.of("minecraft:water_bucket", "minecraft:potion"),
                             IngredientGroup.of("minecraft:sugar", "minecraft:sugar_cane")
                     ),
                     "puebloyparamo:aguapanela_caliente",
@@ -27,7 +27,7 @@ class OllaLogicTest {
             new RecipeSpec(
                     "sancocho",
                     List.of(
-                            IngredientGroup.of("puebloyparamo:agua_pura"),
+                            IngredientGroup.of("minecraft:water_bucket", "minecraft:potion"),
                             IngredientGroup.of("minecraft:beef", "minecraft:cooked_beef", "minecraft:chicken"),
                             IngredientGroup.of("minecraft:potato", "minecraft:baked_potato"),
                             IngredientGroup.of("minecraft:carrot")
@@ -40,7 +40,7 @@ class OllaLogicTest {
     @Test
     void matchesIngredientsRegardlessOfSlotOrder() {
         Optional<RecipeSpec> match = OllaLogic.findMatchingRecipe(
-                List.of("minecraft:sugar_cane", "", "puebloyparamo:agua_pura", ""),
+                List.of("minecraft:sugar_cane", "", "minecraft:water_bucket", ""),
                 SAMPLE_RECIPES,
                 "",
                 0,
@@ -53,7 +53,7 @@ class OllaLogicTest {
     @Test
     void rejectsExtraUnrelatedIngredients() {
         Optional<RecipeSpec> match = OllaLogic.findMatchingRecipe(
-                List.of("minecraft:sugar", "puebloyparamo:agua_pura", "minecraft:cobblestone", ""),
+                List.of("minecraft:sugar", "minecraft:water_bucket", "minecraft:cobblestone", ""),
                 SAMPLE_RECIPES,
                 "",
                 0,
@@ -65,7 +65,7 @@ class OllaLogicTest {
     @Test
     void enforcesOutputStackCompatibilityAndCapacity() {
         List<String> sancochoInputs = List.of(
-                "minecraft:carrot", "minecraft:potato", "minecraft:cooked_beef", "puebloyparamo:agua_pura"
+                "minecraft:carrot", "minecraft:potato", "minecraft:cooked_beef", "minecraft:potion"
         );
         assertTrue(OllaLogic.findMatchingRecipe(
                 sancochoInputs, SAMPLE_RECIPES, "puebloyparamo:sancocho", 15, 16
@@ -87,7 +87,8 @@ class OllaLogicTest {
                 1,
                 Map.of("mod:jugo", "minecraft:glass_bottle")
         );
-        assertEquals(Optional.of("minecraft:glass_bottle"), OllaLogic.leftoverContainerFor("puebloyparamo:agua_pura"));
+        assertEquals(Optional.of("minecraft:glass_bottle"), OllaLogic.leftoverContainerFor("minecraft:potion"));
+        assertEquals(Optional.of("minecraft:bucket"), OllaLogic.leftoverContainerFor("minecraft:water_bucket"));
         assertEquals(Optional.of("minecraft:bucket"), OllaLogic.leftoverContainerFor("minecraft:milk_bucket"));
         assertEquals(Optional.of("minecraft:glass_bottle"), OllaLogic.leftoverContainerFor(custom, "mod:jugo"));
         assertTrue(OllaLogic.leftoverContainerFor("minecraft:potato").isEmpty());

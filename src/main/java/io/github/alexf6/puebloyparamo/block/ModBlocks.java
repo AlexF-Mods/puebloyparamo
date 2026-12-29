@@ -22,33 +22,10 @@ import net.minecraft.world.level.material.PushReaction;
 import java.util.function.Function;
 
 /**
- * Registro centralizado de bloques de páramo, arquitectura colonial/pueblo
+ * Registro centralizado de bloques de arquitectura colonial/pueblo
  * y mobiliario típico de {@code puebloyparamo}.
  */
 public final class ModBlocks {
-
-    // Páramo y fibra de frailejón
-    public static final Block FRAILEJON = register(
-            "frailejon",
-            FrailejonBlock::new,
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.PLANT)
-                    .noCollision()
-                    .randomTicks()
-                    .instabreak()
-                    .sound(SoundType.MOSS)
-                    .pushReaction(PushReaction.DESTROY)
-                    .offsetType(BlockBehaviour.OffsetType.XZ)
-    );
-
-    public static final Block FRAILEJON_FIBER_BLOCK = register(
-            "frailejon_fiber_block",
-            FrailejonFiberBlock::new,
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_LIGHT_GREEN)
-                    .strength(0.5F)
-                    .sound(SoundType.WOOL)
-    );
 
     // Arquitectura colonial y de pueblo
     public static final Block TEJA_BARRO = register(

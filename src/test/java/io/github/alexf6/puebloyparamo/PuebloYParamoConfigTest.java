@@ -16,8 +16,6 @@ class PuebloYParamoConfigTest {
     @Test
     void defaultsMatchExpectedBalancedValues() {
         PuebloYParamoConfig cfg = PuebloYParamoConfig.defaults();
-        assertTrue(cfg.enableFrailejonWorldgen());
-        assertTrue(cfg.enableFrailejonMistParticles());
         assertTrue(cfg.enableRimaxExplosionImmunity());
         assertTrue(cfg.enablePicoPartyBuff());
         assertTrue(cfg.enableCrossModOllaRecipes());
@@ -27,12 +25,12 @@ class PuebloYParamoConfigTest {
 
     @Test
     void canonicalConstructorClampsOutOfRangeValues() {
-        PuebloYParamoConfig clamped = new PuebloYParamoConfig(false, true, false, true, false, 5, 250);
-        assertFalse(clamped.enableFrailejonWorldgen());
+        PuebloYParamoConfig clamped = new PuebloYParamoConfig(false, true, false, 5, 250);
+        assertFalse(clamped.enableRimaxExplosionImmunity());
         assertEquals(20, clamped.ollaCookTimeTicks());
         assertEquals(96, clamped.picoAudioRangeBlocks());
 
-        PuebloYParamoConfig highCookLowRange = new PuebloYParamoConfig(true, true, true, true, true, 9999, 2);
+        PuebloYParamoConfig highCookLowRange = new PuebloYParamoConfig(true, true, true, 9999, 2);
         assertEquals(1200, highCookLowRange.ollaCookTimeTicks());
         assertEquals(16, highCookLowRange.picoAudioRangeBlocks());
     }

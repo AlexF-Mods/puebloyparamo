@@ -25,34 +25,24 @@ public final class OllaRecipeRegistry {
     public static void init() {
         RECIPES.clear();
 
-        // 1. Aguapanela caliente: agua pura + azúcar o caña de azúcar
+        IngredientGroup water = IngredientGroup.of("minecraft:water_bucket", "minecraft:potion");
+
+        // 1. Aguapanela caliente: agua + azúcar o caña de azúcar
         RECIPES.add(new RecipeSpec(
                 "aguapanela_caliente",
                 List.of(
-                        IngredientGroup.of("puebloyparamo:agua_pura"),
+                        water,
                         IngredientGroup.of("minecraft:sugar", "minecraft:sugar_cane")
                 ),
                 "puebloyparamo:aguapanela_caliente",
                 1
         ));
 
-        // 2. Infusión de frailejón: agua pura + fibra de frailejón + miel o azúcar
-        RECIPES.add(new RecipeSpec(
-                "infusion_frailejon",
-                List.of(
-                        IngredientGroup.of("puebloyparamo:agua_pura"),
-                        IngredientGroup.of("puebloyparamo:frailejon_fiber"),
-                        IngredientGroup.of("minecraft:honey_bottle", "minecraft:sugar")
-                ),
-                "puebloyparamo:infusion_frailejon",
-                1
-        ));
-
-        // 3. Caldo de costilla: agua pura + carne de res + papa
+        // 2. Caldo de costilla: agua + carne de res + papa
         RECIPES.add(new RecipeSpec(
                 "caldo_costilla",
                 List.of(
-                        IngredientGroup.of("puebloyparamo:agua_pura"),
+                        water,
                         IngredientGroup.of("minecraft:beef", "minecraft:cooked_beef"),
                         IngredientGroup.of("minecraft:potato", "minecraft:baked_potato")
                 ),
@@ -60,11 +50,11 @@ public final class OllaRecipeRegistry {
                 1
         ));
 
-        // 4. Ajiaco santafereño: agua pura + pollo + papa + leche o betarraga/zanahoria
+        // 3. Ajiaco santafereño: agua + pollo + papa + leche o zanahoria/bayas
         RECIPES.add(new RecipeSpec(
                 "ajiaco",
                 List.of(
-                        IngredientGroup.of("puebloyparamo:agua_pura"),
+                        water,
                         IngredientGroup.of("minecraft:chicken", "minecraft:cooked_chicken"),
                         IngredientGroup.of("minecraft:potato", "minecraft:baked_potato"),
                         IngredientGroup.of("minecraft:milk_bucket", "minecraft:carrot", "minecraft:sweet_berries")
@@ -73,11 +63,11 @@ public final class OllaRecipeRegistry {
                 1
         ));
 
-        // 5. Sancocho trifásico: carne (res/cerdo/pollo) + papa + zanahoria + agua pura
+        // 4. Sancocho trifásico: carne (res/cerdo/pollo) + papa + zanahoria + agua
         RECIPES.add(new RecipeSpec(
                 "sancocho",
                 List.of(
-                        IngredientGroup.of("puebloyparamo:agua_pura"),
+                        water,
                         IngredientGroup.of(
                                 "minecraft:beef", "minecraft:cooked_beef",
                                 "minecraft:porkchop", "minecraft:cooked_porkchop",
@@ -90,10 +80,10 @@ public final class OllaRecipeRegistry {
                 1
         ));
 
-        registerOptionalCrossModRecipes();
+        registerOptionalCrossModRecipes(water);
     }
 
-    private static void registerOptionalCrossModRecipes() {
+    private static void registerOptionalCrossModRecipes(IngredientGroup water) {
         if (!PuebloYParamoConfig.get().enableCrossModOllaRecipes()) {
             return;
         }
@@ -101,7 +91,7 @@ public final class OllaRecipeRegistry {
             addIfItemsExist(
                     "compat_tinto_en_olla",
                     List.of(
-                            IngredientGroup.of("puebloyparamo:agua_pura"),
+                            water,
                             IngredientGroup.of("gastronomia:roasted_coffee_beans"),
                             IngredientGroup.of("minecraft:sugar", "minecraft:sugar_cane")
                     ),
@@ -124,21 +114,11 @@ public final class OllaRecipeRegistry {
             addIfItemsExist(
                     "compat_cafe_campesino_olla",
                     List.of(
-                            IngredientGroup.of("puebloyparamo:agua_pura"),
+                            water,
                             IngredientGroup.of("minecraft:cocoa_beans"),
                             IngredientGroup.of("minecraft:sugar")
                     ),
                     "mitosyfauna:cafe_campesino",
-                    2
-            );
-            addIfItemsExist(
-                    "compat_caldo_tropical",
-                    List.of(
-                            IngredientGroup.of("puebloyparamo:agua_pura"),
-                            IngredientGroup.of("mitosyfauna:lulo", "mitosyfauna:maracuya", "mitosyfauna:mango_biche"),
-                            IngredientGroup.of("minecraft:sugar")
-                    ),
-                    "puebloyparamo:infusion_frailejon",
                     2
             );
         }

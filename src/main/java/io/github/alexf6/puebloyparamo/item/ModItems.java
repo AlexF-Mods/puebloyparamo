@@ -33,8 +33,8 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
- * Registro de ítems de bloques, fibra e infusiones del frailejón,
- * platos especiales de la Olla de barro y discos de música personalizada.
+ * Registro de ítems de bloques, platos especiales de la Olla de barro
+ * y discos de música personalizada.
  */
 public final class ModItems {
 
@@ -48,10 +48,6 @@ public final class ModItems {
             Registries.CREATIVE_MODE_TAB,
             PuebloYParamoMod.id("puebloyparamo")
     );
-
-    // BlockItems: Páramo y materiales
-    public static final Item FRAILEJON = registerBlockItem(ModBlocks.FRAILEJON, BUILDING_ITEMS);
-    public static final Item FRAILEJON_FIBER_BLOCK = registerBlockItem(ModBlocks.FRAILEJON_FIBER_BLOCK, BUILDING_ITEMS);
 
     // BlockItems: Arquitectura colonial y pueblo
     public static final Item TEJA_BARRO = registerBlockItem(ModBlocks.TEJA_BARRO, BUILDING_ITEMS);
@@ -78,33 +74,13 @@ public final class ModItems {
     public static final Item OLLA_BARRO = registerBlockItem(ModBlocks.OLLA_BARRO, FUNCTIONAL_ITEMS);
     public static final Item PICO = registerBlockItem(ModBlocks.PICO, FUNCTIONAL_ITEMS);
 
-    // Recursos y consumibles
-    public static final Item FRAILEJON_FIBER = registerSimple("frailejon_fiber");
-
-    public static final Item AGUA_PURA = registerConsumable(
-            "agua_pura", 2, 0.4F, true, Items.GLASS_BOTTLE,
-            entity -> {
-                entity.removeEffect(MobEffects.POISON);
-                entity.removeEffect(MobEffects.WEAKNESS);
-                entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0));
-            }
-    );
-
+    // Consumibles de la Olla de barro
     public static final Item AGUAPANELA_CALIENTE = registerConsumable(
             "aguapanela_caliente", 5, 0.65F, true, Items.GLASS_BOTTLE,
             entity -> {
                 entity.setTicksFrozen(0);
                 entity.addEffect(new MobEffectInstance(MobEffects.SPEED, 1200, 0));
                 entity.addEffect(new MobEffectInstance(MobEffects.HASTE, 1800, 0));
-            }
-    );
-
-    public static final Item INFUSION_FRAILEJON = registerConsumable(
-            "infusion_frailejon", 4, 0.55F, true, Items.GLASS_BOTTLE,
-            entity -> {
-                entity.setTicksFrozen(0);
-                entity.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 1200, 0));
-                entity.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 900, 0));
             }
     );
 
@@ -150,12 +126,6 @@ public final class ModItems {
         );
         ALL_ITEMS.add(item);
         categoryList.add(item);
-        return item;
-    }
-
-    private static Item registerSimple(String name) {
-        Item item = register(name, p -> new DescribedItem(p, "item.puebloyparamo." + name + ".desc"));
-        ALL_ITEMS.add(item);
         return item;
     }
 
@@ -222,8 +192,6 @@ public final class ModItems {
                 .register(tab -> FUNCTIONAL_ITEMS.forEach(tab::accept));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS)
                 .register(tab -> FOOD_ITEMS.forEach(tab::accept));
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
-                .register(tab -> tab.accept(FRAILEJON_FIBER));
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register(tab -> DISC_ITEMS.forEach(tab::accept));
     }

@@ -16,7 +16,6 @@ public final class OllaLogic {
     public static final String AIR_ID = "minecraft:air";
 
     private static final Map<String, String> STANDARD_CONTAINERS = Map.of(
-            "puebloyparamo:agua_pura", "minecraft:glass_bottle",
             "minecraft:potion", "minecraft:glass_bottle",
             "minecraft:honey_bottle", "minecraft:glass_bottle",
             "minecraft:milk_bucket", "minecraft:bucket",

@@ -3,13 +3,12 @@
   "category": "misc",
   "pattern": [
     "S S",
-    "WFW",
+    "WWW",
     "S S"
   ],
   "key": {
     "S": "minecraft:string",
-    "W": "#minecraft:wool",
-    "F": "puebloyparamo:frailejon_fiber"
+    "W": "#minecraft:wool"
   },
   "result": {
     "id": "puebloyparamo:hamaca",

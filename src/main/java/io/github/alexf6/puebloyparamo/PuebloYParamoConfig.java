@@ -15,8 +15,6 @@ import java.nio.file.Path;
  * Acota todos los valores numéricos directamente en el constructor canónico del registro.
  */
 public record PuebloYParamoConfig(
-        boolean enableFrailejonWorldgen,
-        boolean enableFrailejonMistParticles,
         boolean enableRimaxExplosionImmunity,
         boolean enablePicoPartyBuff,
         boolean enableCrossModOllaRecipes,
@@ -34,8 +32,6 @@ public record PuebloYParamoConfig(
 
     public static PuebloYParamoConfig defaults() {
         return new PuebloYParamoConfig(
-                true,
-                true,
                 true,
                 true,
                 true,
@@ -98,8 +94,6 @@ public record PuebloYParamoConfig(
     }
 
     private static final class Raw {
-        Boolean enableFrailejonWorldgen;
-        Boolean enableFrailejonMistParticles;
         Boolean enableRimaxExplosionImmunity;
         Boolean enablePicoPartyBuff;
         Boolean enableCrossModOllaRecipes;
@@ -108,8 +102,6 @@ public record PuebloYParamoConfig(
 
         PuebloYParamoConfig toConfig(PuebloYParamoConfig d) {
             return new PuebloYParamoConfig(
-                    enableFrailejonWorldgen != null ? enableFrailejonWorldgen : d.enableFrailejonWorldgen(),
-                    enableFrailejonMistParticles != null ? enableFrailejonMistParticles : d.enableFrailejonMistParticles(),
                     enableRimaxExplosionImmunity != null ? enableRimaxExplosionImmunity : d.enableRimaxExplosionImmunity(),
                     enablePicoPartyBuff != null ? enablePicoPartyBuff : d.enablePicoPartyBuff(),
                     enableCrossModOllaRecipes != null ? enableCrossModOllaRecipes : d.enableCrossModOllaRecipes(),

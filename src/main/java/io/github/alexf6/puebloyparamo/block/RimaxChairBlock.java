@@ -24,11 +24,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class RimaxChairBlock extends HorizontalDirectionalBlock {
 
-    private static final VoxelShape SEAT = Block.box(2.0, 0.0, 2.0, 14.0, 8.0, 14.0);
-    private static final VoxelShape BACK_NORTH = Block.box(2.0, 8.0, 11.5, 14.0, 17.0, 14.0);
-    private static final VoxelShape BACK_SOUTH = Block.box(2.0, 8.0, 2.0, 14.0, 17.0, 4.5);
-    private static final VoxelShape BACK_WEST = Block.box(11.5, 8.0, 2.0, 14.0, 17.0, 14.0);
-    private static final VoxelShape BACK_EAST = Block.box(2.0, 8.0, 2.0, 4.5, 17.0, 14.0);
+    private static final VoxelShape SEAT = Block.box(2.0, 0.0, 2.0, 14.0, 8.6, 14.0);
+    private static final VoxelShape BACK_NORTH = Block.box(2.0, 8.6, 11.5, 14.0, 20.8, 14.0);
+    private static final VoxelShape BACK_SOUTH = Block.box(2.0, 8.6, 2.0, 14.0, 20.8, 4.5);
+    private static final VoxelShape BACK_WEST = Block.box(11.5, 8.6, 2.0, 14.0, 20.8, 14.0);
+    private static final VoxelShape BACK_EAST = Block.box(2.0, 8.6, 2.0, 4.5, 20.8, 14.0);
 
     private static final VoxelShape SHAPE_NORTH = Shapes.or(SEAT, BACK_NORTH);
     private static final VoxelShape SHAPE_SOUTH = Shapes.or(SEAT, BACK_SOUTH);
@@ -71,6 +71,6 @@ public class RimaxChairBlock extends HorizontalDirectionalBlock {
             return InteractionResult.SUCCESS;
         }
         float yaw = state.getValue(FACING).toYRot();
-        return SeatEntity.sitPlayer(level, pos, 0.36, yaw, player) ? InteractionResult.CONSUME : InteractionResult.PASS;
+        return SeatEntity.sitPlayer(level, pos, 0.39, yaw, player) ? InteractionResult.CONSUME : InteractionResult.PASS;
     }
 }

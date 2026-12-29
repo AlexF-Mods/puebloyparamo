@@ -1,6 +1,5 @@
 package io.github.alexf6.puebloyparamo.block;
 
-import com.mojang.serialization.MapCodec;
 import io.github.alexf6.puebloyparamo.block.entity.ModBlockEntities;
 import io.github.alexf6.puebloyparamo.block.entity.PicoBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -15,7 +14,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -35,7 +33,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class PicoBlock extends FacingEntityBlock {
 
-    public static final MapCodec<PicoBlock> CODEC = simpleCodec(PicoBlock::new);
     public static final BooleanProperty PLAYING = BooleanProperty.create("playing");
 
     private static final VoxelShape SHAPE = Block.box(1.5, 0.0, 1.5, 14.5, 15.0, 14.5);
@@ -47,11 +44,6 @@ public class PicoBlock extends FacingEntityBlock {
                         .setValue(FACING, Direction.NORTH)
                         .setValue(PLAYING, false)
         );
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

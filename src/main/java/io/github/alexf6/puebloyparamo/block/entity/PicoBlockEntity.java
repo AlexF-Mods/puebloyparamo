@@ -6,7 +6,6 @@ import io.github.alexf6.puebloyparamo.network.ModNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -19,7 +18,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.JukeboxPlayable;
 import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -53,7 +51,7 @@ public class PicoBlockEntity extends BlockEntity {
     }
 
     public void insertRecord(ServerLevel level, ItemStack disc, Player player) {
-        Optional<JukeboxSong> song = resolveSong(level, disc);
+        Optional<JukeboxSong> song = resolveSong(disc);
         recordSlot.set(0, disc);
         ticksPlayed = 0;
         songLengthTicks = song
@@ -118,12 +116,8 @@ public class PicoBlockEntity extends BlockEntity {
         }
     }
 
-    private static Optional<JukeboxSong> resolveSong(ServerLevel level, ItemStack stack) {
-        JukeboxPlayable playable = stack.get(DataComponents.JUKEBOX_PLAYABLE);
-        if (playable == null) {
-            return Optional.empty();
-        }
-        return playable.song().unwrap(level.registryAccess()).map(Holder::value);
+    private static Optional<JukeboxSong> resolveSong(ItemStack stack) {
+        return JukeboxSong.fromStack(stack).map(Holder::value);
     }
 
     private static Identifier extractSoundId(JukeboxSong song) {

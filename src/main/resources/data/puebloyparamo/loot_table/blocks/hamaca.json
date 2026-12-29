@@ -2,27 +2,24 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "puebloyparamo:hamaca",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "puebloyparamo:hamaca",
-              "properties": {
-                "part": "foot"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "puebloyparamo:hamaca",
+            "state": {
+              "part": "foot"
             }
-          ]
+          },
+          "name": "puebloyparamo:hamaca"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "rolls": 1
     }
-  ]
+  ],
+  "random_sequence": "puebloyparamo:blocks/hamaca"
 }

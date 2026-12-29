@@ -2,31 +2,30 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "rolls": 1.0,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "puebloyparamo:teja_barro_slab",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
-              "count": 2.0,
-              "conditions": [
-                {
-                  "condition": "minecraft:block_state_property",
-                  "block": "puebloyparamo:teja_barro_slab",
-                  "properties": {
-                    "type": "double"
-                  }
+              "type": "minecraft:set_count",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "puebloyparamo:teja_barro_slab",
+                "state": {
+                  "type": "double"
                 }
-              ]
+              },
+              "count": 2
             },
             {
-              "function": "minecraft:explosion_decay"
+              "type": "minecraft:explosion_decay"
             }
-          ]
+          ],
+          "name": "puebloyparamo:teja_barro_slab"
         }
-      ]
+      ],
+      "rolls": 1
     }
-  ]
+  ],
+  "random_sequence": "puebloyparamo:blocks/teja_barro_slab"
 }

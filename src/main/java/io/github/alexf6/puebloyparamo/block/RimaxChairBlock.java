@@ -1,6 +1,5 @@
 package io.github.alexf6.puebloyparamo.block;
 
-import com.mojang.serialization.MapCodec;
 import io.github.alexf6.puebloyparamo.PuebloYParamoConfig;
 import io.github.alexf6.puebloyparamo.entity.SeatEntity;
 import net.minecraft.core.BlockPos;
@@ -25,8 +24,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class RimaxChairBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<RimaxChairBlock> CODEC = simpleCodec(RimaxChairBlock::new);
-
     private static final VoxelShape SEAT = Block.box(2.0, 0.0, 2.0, 14.0, 8.0, 14.0);
     private static final VoxelShape BACK_NORTH = Block.box(2.0, 8.0, 11.5, 14.0, 17.0, 14.0);
     private static final VoxelShape BACK_SOUTH = Block.box(2.0, 8.0, 2.0, 14.0, 17.0, 4.5);
@@ -41,11 +38,6 @@ public class RimaxChairBlock extends HorizontalDirectionalBlock {
     public RimaxChairBlock(BlockBehaviour.Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

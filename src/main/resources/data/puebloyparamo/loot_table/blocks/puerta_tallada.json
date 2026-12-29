@@ -2,27 +2,24 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "puebloyparamo:puerta_tallada",
-          "conditions": [
-            {
-              "condition": "minecraft:block_state_property",
-              "block": "puebloyparamo:puerta_tallada",
-              "properties": {
-                "half": "lower"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "puebloyparamo:puerta_tallada",
+            "state": {
+              "half": "lower"
             }
-          ]
+          },
+          "name": "puebloyparamo:puerta_tallada"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "rolls": 1
     }
-  ]
+  ],
+  "random_sequence": "puebloyparamo:blocks/puerta_tallada"
 }

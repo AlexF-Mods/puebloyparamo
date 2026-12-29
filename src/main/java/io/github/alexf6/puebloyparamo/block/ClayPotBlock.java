@@ -1,6 +1,5 @@
 package io.github.alexf6.puebloyparamo.block;
 
-import com.mojang.serialization.MapCodec;
 import io.github.alexf6.puebloyparamo.block.entity.ClayPotBlockEntity;
 import io.github.alexf6.puebloyparamo.block.entity.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -15,7 +14,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -36,7 +34,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class ClayPotBlock extends FacingEntityBlock {
 
-    public static final MapCodec<ClayPotBlock> CODEC = simpleCodec(ClayPotBlock::new);
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
     private static final VoxelShape POT_SHAPE = Shapes.or(
@@ -51,11 +48,6 @@ public class ClayPotBlock extends FacingEntityBlock {
                         .setValue(FACING, Direction.NORTH)
                         .setValue(LIT, false)
         );
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Override

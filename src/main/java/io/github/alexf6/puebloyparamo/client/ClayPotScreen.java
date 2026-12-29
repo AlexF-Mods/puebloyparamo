@@ -18,9 +18,7 @@ public class ClayPotScreen extends AbstractContainerScreen<ClayPotMenu> {
     private static final Identifier TEXTURE = PuebloYParamoMod.id("textures/gui/olla_barro.png");
 
     public ClayPotScreen(ClayPotMenu menu, Inventory playerInventory, Component title) {
-        super(menu, playerInventory, title);
-        this.imageWidth = 176;
-        this.imageHeight = 166;
+        super(menu, playerInventory, title, 176, 166);
         this.inventoryLabelY = this.imageHeight - 94;
     }
 

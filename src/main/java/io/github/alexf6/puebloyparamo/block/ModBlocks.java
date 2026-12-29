@@ -131,7 +131,7 @@ public final class ModBlocks {
                     .strength(2.5F)
                     .noOcclusion()
                     .sound(SoundType.WOOD)
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
     );
 
     public static final Block FAROL_COLONIAL = register(
@@ -143,7 +143,7 @@ public final class ModBlocks {
                     .lightLevel(state -> 15)
                     .noOcclusion()
                     .sound(SoundType.LANTERN)
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
     );
 
     // Mobiliario típico
@@ -173,7 +173,7 @@ public final class ModBlocks {
                     .strength(0.6F)
                     .noOcclusion()
                     .sound(SoundType.WOOL)
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
     );
 
     public static final Block OLLA_BARRO = register(

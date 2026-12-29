@@ -1,6 +1,5 @@
 package io.github.alexf6.puebloyparamo.block;
 
-import com.mojang.serialization.MapCodec;
 import io.github.alexf6.puebloyparamo.entity.SeatEntity;
 import io.github.alexf6.puebloyparamo.logic.HammockLogic;
 import net.minecraft.core.BlockPos;
@@ -13,6 +12,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -45,7 +45,6 @@ import java.util.List;
  */
 public class HammockBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<HammockBlock> CODEC = simpleCodec(HammockBlock::new);
     public static final EnumProperty<BedPart> PART = BlockStateProperties.BED_PART;
 
     private static final VoxelShape HAMMOCK_NS = Block.box(2.0, 4.0, 0.0, 14.0, 10.0, 16.0);
@@ -58,11 +57,6 @@ public class HammockBlock extends HorizontalDirectionalBlock {
                         .setValue(FACING, Direction.NORTH)
                         .setValue(PART, BedPart.FOOT)
         );
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -158,23 +152,23 @@ public class HammockBlock extends HorizontalDirectionalBlock {
         boolean monstersNearby = hasNearbyMonsters(serverLevel, pos, serverPlayer);
         HammockLogic.RestCheckResult check = HammockLogic.evaluateRest(
                 overworld,
-                serverLevel.getDayTime(),
+                serverLevel.getOverworldClockTime(),
                 serverLevel.isThundering(),
                 monstersNearby
         );
 
         switch (check) {
             case WRONG_DIMENSION -> {
-                serverPlayer.displayClientMessage(Component.translatable("message.puebloyparamo.hammock.wrong_dimension"), true);
+                serverPlayer.sendOverlayMessage(Component.translatable("message.puebloyparamo.hammock.wrong_dimension"));
                 return InteractionResult.CONSUME;
             }
             case MONSTERS_NEARBY -> {
-                serverPlayer.displayClientMessage(Component.translatable("message.puebloyparamo.hammock.monsters"), true);
+                serverPlayer.sendOverlayMessage(Component.translatable("message.puebloyparamo.hammock.monsters"));
                 return InteractionResult.CONSUME;
             }
             case NOT_NIGHT_OR_STORM -> {
                 sitInHammock(serverLevel, pos, state, serverPlayer);
-                serverPlayer.displayClientMessage(Component.translatable("message.puebloyparamo.hammock.day_swing"), true);
+                serverPlayer.sendOverlayMessage(Component.translatable("message.puebloyparamo.hammock.day_swing"));
                 return InteractionResult.CONSUME;
             }
             case ALLOW -> {
@@ -212,9 +206,8 @@ public class HammockBlock extends HorizontalDirectionalBlock {
             }
             advanceToDawn(level, pos, restingPlayers);
         } else {
-            player.displayClientMessage(
-                    Component.translatable("message.puebloyparamo.hammock.waiting", restingPlayers.size(), needed),
-                    true
+            player.sendOverlayMessage(
+                    Component.translatable("message.puebloyparamo.hammock.waiting", restingPlayers.size(), needed)
             );
         }
     }
@@ -225,15 +218,17 @@ public class HammockBlock extends HorizontalDirectionalBlock {
     }
 
     private static void advanceToDawn(ServerLevel level, BlockPos pos, List<ServerPlayer> sleepers) {
-        long nextDawn = HammockLogic.computeNextDawnTick(level.getDayTime());
-        level.setDayTime(nextDawn);
+        long nextDawn = HammockLogic.computeNextDawnTick(level.getOverworldClockTime());
+        level.registryAccess()
+                .get(WorldClocks.OVERWORLD)
+                .ifPresent(clock -> level.clockManager().setTotalTicks(clock, nextDawn));
         if (level.isRaining() || level.isThundering()) {
-            level.setWeatherParameters(6000, 0, false, false);
+            level.getServer().setWeatherParameters(6000, 0, false, false);
         }
         level.playSound(null, pos, SoundEvents.WOOL_STEP, SoundSource.BLOCKS, 0.9F, 0.85F);
         for (ServerPlayer sleeper : sleepers) {
             sleeper.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_REST));
-            sleeper.displayClientMessage(Component.translatable("message.puebloyparamo.hammock.slept"), true);
+            sleeper.sendOverlayMessage(Component.translatable("message.puebloyparamo.hammock.slept"));
         }
     }
 

@@ -3,7 +3,7 @@
 	"id": "puebloyparamo",
 	"version": "${version}",
 	"name": "Pueblo y Páramo",
-	"description": "Arquitectura colonial y de pueblo (tejas de barro, bahareque, zócalos, adoquines, balcones, puerta tallada y farol) y mobiliario típico colombiano (Sillas Rimax, hamacas, olla de barro funcional y picó con música personalizada).",
+	"description": "Arquitectura colonial y de pueblo: tejas de barro, bahareque, zócalos, adoquines, balcones, puerta tallada y farol.",
 	"authors": [
 		"AlexF6"
 	],
@@ -18,9 +18,6 @@
 	"entrypoints": {
 		"main": [
 			"io.github.alexf6.puebloyparamo.PuebloYParamoMod"
-		],
-		"client": [
-			"io.github.alexf6.puebloyparamo.client.PuebloYParamoClient"
 		]
 	},
 	"depends": {
@@ -30,7 +27,8 @@
 		"fabric-api": "*"
 	},
 	"suggests": {
+		"homestead": "*",
 		"gastronomia": "*",
-		"mitosyfauna": "*"
+		"musicacriolla": "*"
 	}
 }

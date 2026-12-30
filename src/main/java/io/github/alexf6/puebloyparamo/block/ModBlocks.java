@@ -22,8 +22,7 @@ import net.minecraft.world.level.material.PushReaction;
 import java.util.function.Function;
 
 /**
- * Registro centralizado de bloques de arquitectura colonial/pueblo
- * y mobiliario típico de {@code puebloyparamo}.
+ * Registro centralizado de bloques de arquitectura colonial y de pueblo de {@code puebloyparamo}.
  */
 public final class ModBlocks {
 
@@ -146,69 +145,12 @@ public final class ModBlocks {
                     .pushReaction(PushReaction.POPPED)
     );
 
-    // Mobiliario típico
-    public static final Block SILLA_RIMAX_BLANCA = register(
-            "silla_rimax_blanca",
-            RimaxChairBlock::new,
-            rimaxProperties(MapColor.SNOW)
-    );
-
-    public static final Block SILLA_RIMAX_ROJA = register(
-            "silla_rimax_roja",
-            RimaxChairBlock::new,
-            rimaxProperties(MapColor.COLOR_RED)
-    );
-
-    public static final Block SILLA_RIMAX_AZUL = register(
-            "silla_rimax_azul",
-            RimaxChairBlock::new,
-            rimaxProperties(MapColor.COLOR_BLUE)
-    );
-
-    public static final Block HAMACA = register(
-            "hamaca",
-            HammockBlock::new,
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_ORANGE)
-                    .strength(0.6F)
-                    .noOcclusion()
-                    .sound(SoundType.WOOL)
-                    .pushReaction(PushReaction.POPPED)
-    );
-
-    public static final Block OLLA_BARRO = register(
-            "olla_barro",
-            ClayPotBlock::new,
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_RED)
-                    .strength(1.5F, 4.0F)
-                    .noOcclusion()
-                    .sound(SoundType.DECORATED_POT)
-    );
-
-    public static final Block PICO = register(
-            "pico",
-            PicoBlock::new,
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_CYAN)
-                    .strength(2.0F, 6.0F)
-                    .sound(SoundType.WOOD)
-    );
-
     private static BlockBehaviour.Properties balconyProperties(MapColor color) {
         return BlockBehaviour.Properties.of()
                 .mapColor(color)
                 .strength(1.6F, 2.5F)
                 .sound(SoundType.WOOD)
                 .ignitedByLava();
-    }
-
-    private static BlockBehaviour.Properties rimaxProperties(MapColor color) {
-        return BlockBehaviour.Properties.of()
-                .mapColor(color)
-                .strength(1.0F, 3_600_000.0F)
-                .noOcclusion()
-                .sound(SoundType.BAMBOO_WOOD);
     }
 
     private static Block register(

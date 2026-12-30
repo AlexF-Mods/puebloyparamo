@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.0] - Sin publicar
+### Cambiado
+- El mod queda solo con la arquitectura. Las sillas Rimax y la hamaca pasan a `homestead`; la olla de barro y sus platos, a `gastronomia`; el picó y los discos, a `musicacriolla`. Con esos mods instalados, los mundos existentes conservan todo.
+### Eliminado
+- `config/puebloyparamo.json`: todas sus opciones se mudaron con su contenido. `enableCrossModOllaRecipes` desaparece porque esas recetas ya son del mismo mod que la olla.
+
 ## [1.0.0] - 2026-11-13
 ### Añadido
 - Frailejón altoandino de 2 bloques con generación en biomas fríos/montañosos vanilla, bruma ambiental, extracción de Agua pura con frascos, fibra y fardo térmico.

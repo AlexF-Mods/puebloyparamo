@@ -1,6 +1,6 @@
 # Pueblo y Páramo (`puebloyparamo`)
 
-Mod para Minecraft **26.3** (Fabric Loader + Fabric API, Java **25**) dedicado a la arquitectura colonial/de pueblo y el mobiliario típico colombiano.
+Mod para Minecraft **26.3** (Fabric Loader + Fabric API, Java **25**) de arquitectura colonial y de pueblo colombiana.
 
 ## Contenido principal
 
@@ -10,13 +10,17 @@ Mod para Minecraft **26.3** (Fabric Loader + Fabric API, Java **25**) dedicado a
 - **Calles y plazas**: `adoquin_colonial`, `adoquin_colonial_stairs`, `adoquin_colonial_slab` y `adoquin_colonial_wall`.
 - **Fachada y luz**: Balcones coloniales (`balcon_azul`, `balcon_rojo`, `balcon_amarillo`), **Puerta tallada colonial (`puerta_tallada`)** y **Farol colonial (`farol_colonial`)**.
 
-### 2. Mobiliario típico y música
-- **Sillas Rimax (`silla_rimax_blanca`, `silla_rimax_roja`, `silla_rimax_azul`)**: Sentables con clic derecho e indestructibles frente a explosiones (configurable en `config/puebloyparamo.json`).
-- **Hamaca tejida (`hamaca`)**: Permite mecerse de día (o agachado) y dormir hasta el amanecer de noche o en tormenta **sin modificar el punto de reaparición** del jugador.
-- **Olla de barro (`olla_barro`)**: Estación funcional con interfaz propia (4 ingredientes + salida) que cocina al colocarse sobre fogata, fuego, magma o estufa encendida:
-  - **Aguapanela caliente**, **Caldo de costilla**, **Ajiaco santafereño** y **Sancocho trifásico** (usando balde de agua o frasco de agua vanilla).
-  - Compatibilidad blanda opcional con `gastronomia` y `mitosyfauna`.
-- **Picó costeño (`pico`) y discos musicales**: Reproduce a largo alcance (48 bloques por defecto) cuatro discos con audio Ogg Vorbis incluido (**Cumbia**, **Vallenato**, **Salsa** y **Rap local**) además de funcionar con discos vanilla y tocadiscos.
+## El resto del pueblo
+
+Desde la 2.0.0 este mod es solo arquitectura. Lo demás vive en mods independientes y opcionales:
+
+| Contenido | Mod |
+|---|---|
+| Sillas Rimax y hamaca | `homestead` |
+| Olla de barro, aguapanela y sopas | `gastronomia` 1.1.0+ |
+| Picó y discos | `musicacriolla` |
+
+Los mundos con esos bloques e ítems los conservan si se instala el mod correspondiente. **Sin él se pierden al cargar el mundo**: haz una copia antes de actualizar.
 
 ## Compilación y pruebas
 ```bash

@@ -1,8 +1,10 @@
 package io.github.alexf6.puebloyparamo;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -56,6 +58,23 @@ class ResourcesTest {
     void everyBlockDropsSomething() throws IOException {
         for (Path file : jsonFiles(ASSETS.resolve("blockstates"))) {
             assertTrue(Files.exists(ROOT.resolve("data/" + ID + "/loot_table/blocks/" + file.getFileName())), file.toString());
+        }
+    }
+
+    @Test
+    void everyAdvancementHasTextsAndAnExistingParent() throws IOException {
+        Path folder = ROOT.resolve("data/" + ID + "/advancement");
+        Set<String> texts = keys(ASSETS.resolve("lang/en_us.json"));
+        assertFalse(jsonFiles(folder).isEmpty());
+        for (Path file : jsonFiles(folder)) {
+            String name = file.getFileName().toString().replace(".json", "");
+            assertTrue(texts.contains("advancements." + ID + "." + name + ".title"), name);
+            assertTrue(texts.contains("advancements." + ID + "." + name + ".description"), name);
+            JsonObject advancement = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+            if (advancement.has("parent")) {
+                String parent = advancement.get("parent").getAsString().replace(ID + ":", "");
+                assertTrue(Files.exists(folder.resolve(parent + ".json")), name);
+            }
         }
     }
 

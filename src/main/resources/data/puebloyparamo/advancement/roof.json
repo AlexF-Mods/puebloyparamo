@@ -1,0 +1,37 @@
+{
+  "parent": "puebloyparamo:walls",
+  "display": {
+    "icon": {
+      "id": "puebloyparamo:teja_barro_stairs"
+    },
+    "title": {
+      "translate": "advancements.puebloyparamo.roof.title"
+    },
+    "description": {
+      "translate": "advancements.puebloyparamo.roof.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "puebloyparamo:teja_barro",
+              "puebloyparamo:teja_barro_stairs",
+              "puebloyparamo:teja_envejecida",
+              "puebloyparamo:teja_envejecida_stairs"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

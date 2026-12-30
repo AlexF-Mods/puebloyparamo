@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "puebloyparamo:bahareque_slab",
+    "puebloyparamo:bahareque_encalado_slab",
+    "puebloyparamo:tapia_pisada_slab",
+    "puebloyparamo:teja_envejecida_slab",
+    "puebloyparamo:esterilla_guadua_slab",
+    "puebloyparamo:teja_barro_slab",
+    "puebloyparamo:adoquin_colonial_slab"
+  ]
+}

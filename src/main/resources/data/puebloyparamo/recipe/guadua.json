@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "B B",
+    "BBB"
+  ],
+  "key": {
+    "B": "minecraft:bamboo"
+  },
+  "result": {
+    "id": "puebloyparamo:guadua",
+    "count": 2
+  }
+}

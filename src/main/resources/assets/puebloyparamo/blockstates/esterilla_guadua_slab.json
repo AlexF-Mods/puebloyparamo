@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "puebloyparamo:block/esterilla_guadua_slab"
+    },
+    "type=top": {
+      "model": "puebloyparamo:block/esterilla_guadua_slab_top"
+    },
+    "type=double": {
+      "model": "puebloyparamo:block/esterilla_guadua"
+    }
+  }
+}

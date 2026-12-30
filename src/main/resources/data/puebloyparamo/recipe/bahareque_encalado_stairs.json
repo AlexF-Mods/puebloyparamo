@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "T  ",
+    "TT ",
+    "TTT"
+  ],
+  "key": {
+    "T": "puebloyparamo:bahareque_encalado"
+  },
+  "result": {
+    "id": "puebloyparamo:bahareque_encalado_stairs",
+    "count": 4
+  }
+}

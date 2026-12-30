@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NNN",
+    "PXP",
+    "PPP"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "P": "#minecraft:planks",
+    "X": "minecraft:wheat"
+  },
+  "result": {
+    "id": "puebloyparamo:letrero_sombreros",
+    "count": 2
+  }
+}

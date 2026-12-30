@@ -1,0 +1,32 @@
+{
+  "parent": "puebloyparamo:root",
+  "display": {
+    "icon": {
+      "id": "puebloyparamo:guadua"
+    },
+    "title": {
+      "translate": "advancements.puebloyparamo.bamboo.title"
+    },
+    "description": {
+      "translate": "advancements.puebloyparamo.bamboo.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "puebloyparamo:guadua"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

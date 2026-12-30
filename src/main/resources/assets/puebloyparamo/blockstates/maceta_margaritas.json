@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "puebloyparamo:block/maceta_margaritas"
+    },
+    "facing=east": {
+      "model": "puebloyparamo:block/maceta_margaritas",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "puebloyparamo:block/maceta_margaritas",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "puebloyparamo:block/maceta_margaritas",
+      "y": 270
+    }
+  }
+}

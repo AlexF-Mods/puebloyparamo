@@ -1,0 +1,58 @@
+{
+  "parent": "puebloyparamo:window",
+  "display": {
+    "icon": {
+      "id": "puebloyparamo:maceta_geranios"
+    },
+    "title": {
+      "translate": "advancements.puebloyparamo.flowers.title"
+    },
+    "description": {
+      "translate": "advancements.puebloyparamo.flowers.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "geranios": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "puebloyparamo:maceta_geranios"
+          }
+        ]
+      }
+    },
+    "novios": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "puebloyparamo:maceta_novios"
+          }
+        ]
+      }
+    },
+    "margaritas": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "puebloyparamo:maceta_margaritas"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "geranios"
+    ],
+    [
+      "novios"
+    ],
+    [
+      "margaritas"
+    ]
+  ]
+}

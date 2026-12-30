@@ -1,0 +1,84 @@
+{
+  "parent": "puebloyparamo:facade",
+  "display": {
+    "icon": {
+      "id": "puebloyparamo:balcon_amarillo"
+    },
+    "title": {
+      "translate": "advancements.puebloyparamo.all_colors.title"
+    },
+    "description": {
+      "translate": "advancements.puebloyparamo.all_colors.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "azul": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "puebloyparamo:balcon_azul"
+          }
+        ]
+      }
+    },
+    "rojo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "puebloyparamo:balcon_rojo"
+          }
+        ]
+      }
+    },
+    "amarillo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "puebloyparamo:balcon_amarillo"
+          }
+        ]
+      }
+    },
+    "verde": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "puebloyparamo:balcon_verde"
+          }
+        ]
+      }
+    },
+    "blanco": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "puebloyparamo:balcon_blanco"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "azul"
+    ],
+    [
+      "rojo"
+    ],
+    [
+      "amarillo"
+    ],
+    [
+      "verde"
+    ],
+    [
+      "blanco"
+    ]
+  ]
+}

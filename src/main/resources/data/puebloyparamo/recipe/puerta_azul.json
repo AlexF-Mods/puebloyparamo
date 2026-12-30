@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "D",
+    "P"
+  ],
+  "key": {
+    "D": "minecraft:blue_dye",
+    "P": "puebloyparamo:puerta_tallada"
+  },
+  "result": {
+    "id": "puebloyparamo:puerta_azul",
+    "count": 1
+  }
+}

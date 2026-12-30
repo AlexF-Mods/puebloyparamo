@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
@@ -144,6 +145,120 @@ public final class ModBlocks {
                     .sound(SoundType.LANTERN)
                     .pushReaction(PushReaction.POPPED)
     );
+
+    public static final Block BAHAREQUE_STAIRS = stairs("bahareque_stairs", BAHAREQUE);
+    public static final Block BAHAREQUE_SLAB = slab("bahareque_slab", BAHAREQUE);
+    public static final Block BAHAREQUE_ENCALADO_STAIRS = stairs("bahareque_encalado_stairs", BAHAREQUE_ENCALADO);
+    public static final Block BAHAREQUE_ENCALADO_SLAB = slab("bahareque_encalado_slab", BAHAREQUE_ENCALADO);
+
+    public static final Block TAPIA_PISADA = register(
+            "tapia_pisada",
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DIRT)
+                    .strength(1.5F, 4.0F)
+                    .sound(SoundType.PACKED_MUD)
+    );
+    public static final Block TAPIA_PISADA_STAIRS = stairs("tapia_pisada_stairs", TAPIA_PISADA);
+    public static final Block TAPIA_PISADA_SLAB = slab("tapia_pisada_slab", TAPIA_PISADA);
+    public static final Block TAPIA_PISADA_WALL = register(
+            "tapia_pisada_wall",
+            WallBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(TAPIA_PISADA)
+    );
+
+    public static final Block TEJA_ENVEJECIDA = register(
+            "teja_envejecida",
+            Block::new,
+            BlockBehaviour.Properties.ofFullCopy(TEJA_BARRO).mapColor(MapColor.TERRACOTTA_BROWN)
+    );
+    public static final Block TEJA_ENVEJECIDA_STAIRS = stairs("teja_envejecida_stairs", TEJA_ENVEJECIDA);
+    public static final Block TEJA_ENVEJECIDA_SLAB = slab("teja_envejecida_slab", TEJA_ENVEJECIDA);
+
+    public static final Block GUADUA = register("guadua", RotatedPillarBlock::new, guaduaProperties(MapColor.COLOR_LIGHT_GREEN));
+    public static final Block ESTERILLA_GUADUA = register("esterilla_guadua", Block::new, guaduaProperties(MapColor.SAND));
+    public static final Block ESTERILLA_GUADUA_STAIRS = stairs("esterilla_guadua_stairs", ESTERILLA_GUADUA);
+    public static final Block ESTERILLA_GUADUA_SLAB = slab("esterilla_guadua_slab", ESTERILLA_GUADUA);
+    public static final Block CERCA_GUADUA = register("cerca_guadua", FenceBlock::new, guaduaProperties(MapColor.COLOR_LIGHT_GREEN));
+
+    public static final Block ZOCALO_ROJO = baseboard("zocalo_rojo", MapColor.TERRACOTTA_RED);
+    public static final Block ZOCALO_VERDE = baseboard("zocalo_verde", MapColor.TERRACOTTA_GREEN);
+    public static final Block ZOCALO_AMARILLO = baseboard("zocalo_amarillo", MapColor.TERRACOTTA_YELLOW);
+
+    public static final Block BALCON_VERDE = register("balcon_verde", FenceBlock::new, balconyProperties(MapColor.COLOR_GREEN));
+    public static final Block BALCON_BLANCO = register("balcon_blanco", FenceBlock::new, balconyProperties(MapColor.SNOW));
+
+    public static final Block PUERTA_AZUL = door("puerta_azul", MapColor.COLOR_BLUE);
+    public static final Block PUERTA_VERDE = door("puerta_verde", MapColor.COLOR_GREEN);
+    public static final Block PUERTA_ROJA = door("puerta_roja", MapColor.COLOR_RED);
+
+    public static final Block VENTANA_MADERA = window("ventana_madera", MapColor.COLOR_BROWN);
+    public static final Block VENTANA_AZUL = window("ventana_azul", MapColor.COLOR_BLUE);
+    public static final Block VENTANA_VERDE = window("ventana_verde", MapColor.COLOR_GREEN);
+    public static final Block VENTANA_ROJA = window("ventana_roja", MapColor.COLOR_RED);
+
+    public static final Block MACETA_GERANIOS = flowerBox("maceta_geranios");
+    public static final Block MACETA_NOVIOS = flowerBox("maceta_novios");
+    public static final Block MACETA_MARGARITAS = flowerBox("maceta_margaritas");
+
+    public static final Block LETRERO_TIENDA = shopSign("letrero_tienda");
+    public static final Block LETRERO_TALLER = shopSign("letrero_taller");
+    public static final Block LETRERO_FONDA = shopSign("letrero_fonda");
+    public static final Block LETRERO_PANADERIA = shopSign("letrero_panaderia");
+    public static final Block LETRERO_SOMBREROS = shopSign("letrero_sombreros");
+    public static final Block LETRERO_MUSICA = shopSign("letrero_musica");
+
+    private static Block stairs(String name, Block base) {
+        return register(name, props -> new StairBlock(base.defaultBlockState(), props), BlockBehaviour.Properties.ofFullCopy(base));
+    }
+
+    private static Block slab(String name, Block base) {
+        return register(name, SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(base));
+    }
+
+    private static Block baseboard(String name, MapColor color) {
+        return register(name, Block::new, BlockBehaviour.Properties.ofFullCopy(ZOCALO_COLONIAL).mapColor(color));
+    }
+
+    private static Block door(String name, MapColor color) {
+        return register(name, props -> new DoorBlock(BlockSetType.DARK_OAK, props),
+                BlockBehaviour.Properties.ofFullCopy(PUERTA_TALLADA).mapColor(color));
+    }
+
+    private static Block window(String name, MapColor color) {
+        return register(name, ColonialWindowBlock::new, BlockBehaviour.Properties.of()
+                .mapColor(color)
+                .strength(1.6F, 2.5F)
+                .noOcclusion()
+                .sound(SoundType.WOOD)
+                .ignitedByLava());
+    }
+
+    private static Block flowerBox(String name) {
+        return register(name, FlowerBoxBlock::new, BlockBehaviour.Properties.of()
+                .mapColor(MapColor.TERRACOTTA_ORANGE)
+                .strength(0.6F)
+                .noOcclusion()
+                .sound(SoundType.DECORATED_POT));
+    }
+
+    private static Block shopSign(String name) {
+        return register(name, ShopSignBlock::new, BlockBehaviour.Properties.of()
+                .mapColor(MapColor.WOOD)
+                .strength(1.0F)
+                .noOcclusion()
+                .noCollision()
+                .sound(SoundType.HANGING_SIGN)
+                .ignitedByLava());
+    }
+
+    private static BlockBehaviour.Properties guaduaProperties(MapColor color) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(color)
+                .strength(1.4F, 2.5F)
+                .sound(SoundType.BAMBOO_WOOD)
+                .ignitedByLava();
+    }
 
     private static BlockBehaviour.Properties balconyProperties(MapColor color) {
         return BlockBehaviour.Properties.of()

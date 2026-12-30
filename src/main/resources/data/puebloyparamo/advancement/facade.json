@@ -1,0 +1,121 @@
+{
+  "parent": "puebloyparamo:roof",
+  "display": {
+    "icon": {
+      "id": "puebloyparamo:balcon_rojo"
+    },
+    "title": {
+      "translate": "advancements.puebloyparamo.facade.title"
+    },
+    "description": {
+      "translate": "advancements.puebloyparamo.facade.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "wall": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "puebloyparamo:bahareque_encalado"
+          }
+        ]
+      }
+    },
+    "base": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "puebloyparamo:zocalo_colonial",
+              "puebloyparamo:zocalo_rojo",
+              "puebloyparamo:zocalo_amarillo",
+              "puebloyparamo:zocalo_verde"
+            ]
+          }
+        ]
+      }
+    },
+    "door": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "puebloyparamo:puerta_azul",
+              "puebloyparamo:puerta_roja",
+              "puebloyparamo:puerta_verde",
+              "puebloyparamo:puerta_tallada"
+            ]
+          }
+        ]
+      }
+    },
+    "window": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "puebloyparamo:ventana_azul",
+              "puebloyparamo:ventana_roja",
+              "puebloyparamo:ventana_verde",
+              "puebloyparamo:ventana_madera"
+            ]
+          }
+        ]
+      }
+    },
+    "balcony": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "puebloyparamo:balcon_azul",
+              "puebloyparamo:balcon_rojo",
+              "puebloyparamo:balcon_amarillo",
+              "puebloyparamo:balcon_verde",
+              "puebloyparamo:balcon_blanco"
+            ]
+          }
+        ]
+      }
+    },
+    "roof": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "puebloyparamo:teja_barro_stairs",
+              "puebloyparamo:teja_envejecida_stairs"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "wall"
+    ],
+    [
+      "base"
+    ],
+    [
+      "door"
+    ],
+    [
+      "window"
+    ],
+    [
+      "balcony"
+    ],
+    [
+      "roof"
+    ]
+  ]
+}

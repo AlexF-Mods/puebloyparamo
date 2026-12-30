@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "puebloyparamo:adoquin_colonial_wall"
+    "puebloyparamo:adoquin_colonial_wall",
+    "puebloyparamo:tapia_pisada_wall"
   ]
 }

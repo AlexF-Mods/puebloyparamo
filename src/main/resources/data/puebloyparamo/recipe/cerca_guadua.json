@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GSG",
+    "GSG"
+  ],
+  "key": {
+    "G": "puebloyparamo:guadua",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "puebloyparamo:cerca_guadua",
+    "count": 6
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": "puebloyparamo:esterilla_guadua"
+  },
+  "result": {
+    "id": "puebloyparamo:esterilla_guadua_slab",
+    "count": 6
+  }
+}

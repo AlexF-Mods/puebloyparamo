@@ -1,0 +1,101 @@
+{
+  "parent": "minecraft:block/block",
+"textures": {
+  "particle": "puebloyparamo:block/teja_envejecida",
+  "top": "puebloyparamo:block/teja_envejecida",
+  "bottom": "puebloyparamo:block/teja_envejecida_bottom",
+  "front": "puebloyparamo:block/teja_envejecida_side_front",
+  "edge": "puebloyparamo:block/teja_envejecida_side_edge"
+},
+  "elements": [
+{
+  "from": [0, 0, 0],
+  "to": [16, 8, 16],
+  "faces": {
+    "down":  { "uv": [0, 0, 16, 16], "texture": "#bottom", "cullface": "down" },
+    "up":    { "uv": [0, 0, 16, 16], "rotation": 90, "texture": "#top" },
+    "north": { "uv": [0, 8, 16, 16], "texture": "#edge", "cullface": "north" },
+    "south": { "uv": [0, 8, 16, 16], "texture": "#edge", "cullface": "south" },
+    "west":  { "uv": [0, 8, 16, 16], "texture": "#front", "cullface": "west" },
+    "east":  { "uv": [0, 8, 16, 16], "texture": "#front", "cullface": "east" }
+  }
+},
+{
+  "from": [8, 8, 8],
+  "to": [16, 16, 16],
+  "faces": {
+    "up":    { "uv": [8, 8, 16, 16], "rotation": 90, "texture": "#top", "cullface": "up" },
+    "north": { "uv": [0, 0, 8, 8], "texture": "#edge" },
+    "south": { "uv": [8, 0, 16, 8], "texture": "#edge", "cullface": "south" },
+    "west":  { "uv": [8, 0, 16, 8], "texture": "#front" },
+    "east":  { "uv": [0, 0, 8, 8], "texture": "#front", "cullface": "east" }
+  }
+},
+{
+  "from": [0.00, 8.00, 0.75],
+  "to": [16.00, 8.75, 3.25],
+  "faces": {
+    "up":    { "uv": [0.75, 0.00, 3.25, 16.00], "rotation": 90, "texture": "#top" },
+    "west":  { "uv": [0.75, 0, 3.25, 2], "texture": "#front" },
+    "east":  { "uv": [12.75, 0, 15.25, 2], "texture": "#front" },
+    "north": { "uv": [0.00, 0, 16.00, 2], "texture": "#edge" },
+    "south": { "uv": [0.00, 0, 16.00, 2], "texture": "#edge" }
+  }
+},
+{
+  "from": [0.00, 8.00, 4.75],
+  "to": [16.00, 8.75, 7.25],
+  "faces": {
+    "up":    { "uv": [4.75, 0.00, 7.25, 16.00], "rotation": 90, "texture": "#top" },
+    "west":  { "uv": [4.75, 0, 7.25, 2], "texture": "#front" },
+    "east":  { "uv": [8.75, 0, 11.25, 2], "texture": "#front" },
+    "north": { "uv": [0.00, 0, 16.00, 2], "texture": "#edge" },
+    "south": { "uv": [0.00, 0, 16.00, 2], "texture": "#edge" }
+  }
+},
+{
+  "from": [0.00, 8.00, 8.75],
+  "to": [8.00, 8.75, 11.25],
+  "faces": {
+    "up":    { "uv": [8.75, 0.00, 11.25, 8.00], "rotation": 90, "texture": "#top" },
+    "west":  { "uv": [8.75, 0, 11.25, 2], "texture": "#front" },
+    "east":  { "uv": [4.75, 0, 7.25, 2], "texture": "#front" },
+    "north": { "uv": [8.00, 0, 16.00, 2], "texture": "#edge" },
+    "south": { "uv": [0.00, 0, 8.00, 2], "texture": "#edge" }
+  }
+},
+{
+  "from": [8.00, 16.00, 8.75],
+  "to": [16.00, 16.75, 11.25],
+  "faces": {
+    "up":    { "uv": [8.75, 8.00, 11.25, 16.00], "rotation": 90, "texture": "#top", "cullface": "up" },
+    "west":  { "uv": [8.75, 0, 11.25, 2], "texture": "#front", "cullface": "up" },
+    "east":  { "uv": [4.75, 0, 7.25, 2], "texture": "#front", "cullface": "up" },
+    "north": { "uv": [0.00, 0, 8.00, 2], "texture": "#edge", "cullface": "up" },
+    "south": { "uv": [8.00, 0, 16.00, 2], "texture": "#edge", "cullface": "up" }
+  }
+},
+{
+  "from": [0.00, 8.00, 12.75],
+  "to": [8.00, 8.75, 15.25],
+  "faces": {
+    "up":    { "uv": [12.75, 0.00, 15.25, 8.00], "rotation": 90, "texture": "#top" },
+    "west":  { "uv": [12.75, 0, 15.25, 2], "texture": "#front" },
+    "east":  { "uv": [0.75, 0, 3.25, 2], "texture": "#front" },
+    "north": { "uv": [8.00, 0, 16.00, 2], "texture": "#edge" },
+    "south": { "uv": [0.00, 0, 8.00, 2], "texture": "#edge" }
+  }
+},
+{
+  "from": [8.00, 16.00, 12.75],
+  "to": [16.00, 16.75, 15.25],
+  "faces": {
+    "up":    { "uv": [12.75, 8.00, 15.25, 16.00], "rotation": 90, "texture": "#top", "cullface": "up" },
+    "west":  { "uv": [12.75, 0, 15.25, 2], "texture": "#front", "cullface": "up" },
+    "east":  { "uv": [0.75, 0, 3.25, 2], "texture": "#front", "cullface": "up" },
+    "north": { "uv": [0.00, 0, 8.00, 2], "texture": "#edge", "cullface": "up" },
+    "south": { "uv": [8.00, 0, 16.00, 2], "texture": "#edge", "cullface": "up" }
+  }
+}
+  ]
+}

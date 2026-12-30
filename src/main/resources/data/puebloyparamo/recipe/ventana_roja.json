@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "D",
+    "V"
+  ],
+  "key": {
+    "D": "minecraft:red_dye",
+    "V": "puebloyparamo:ventana_madera"
+  },
+  "result": {
+    "id": "puebloyparamo:ventana_roja",
+    "count": 1
+  }
+}

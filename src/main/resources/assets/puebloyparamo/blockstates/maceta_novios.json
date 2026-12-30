@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "puebloyparamo:block/maceta_novios"
+    },
+    "facing=east": {
+      "model": "puebloyparamo:block/maceta_novios",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "puebloyparamo:block/maceta_novios",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "puebloyparamo:block/maceta_novios",
+      "y": 270
+    }
+  }
+}

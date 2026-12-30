@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "puebloyparamo:block/letrero_tienda"
+    },
+    "facing=east": {
+      "model": "puebloyparamo:block/letrero_tienda",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "puebloyparamo:block/letrero_tienda",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "puebloyparamo:block/letrero_tienda",
+      "y": 270
+    }
+  }
+}

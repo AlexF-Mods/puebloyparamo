@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "puebloyparamo:puerta_tallada"
+    "puebloyparamo:puerta_tallada",
+    "puebloyparamo:puerta_azul",
+    "puebloyparamo:puerta_verde",
+    "puebloyparamo:puerta_roja"
   ]
 }

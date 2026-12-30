@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "puebloyparamo:block/bahareque",
+    "top": "puebloyparamo:block/bahareque",
+    "side": "puebloyparamo:block/bahareque"
+  }
+}

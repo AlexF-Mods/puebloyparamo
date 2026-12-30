@@ -1,0 +1,36 @@
+{
+  "parent": "puebloyparamo:walls",
+  "display": {
+    "icon": {
+      "id": "puebloyparamo:ventana_azul"
+    },
+    "title": {
+      "translate": "advancements.puebloyparamo.window.title"
+    },
+    "description": {
+      "translate": "advancements.puebloyparamo.window.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:default_block_use",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": [
+            "puebloyparamo:ventana_azul",
+            "puebloyparamo:ventana_roja",
+            "puebloyparamo:ventana_verde",
+            "puebloyparamo:ventana_madera"
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

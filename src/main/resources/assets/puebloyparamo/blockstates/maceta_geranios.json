@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "puebloyparamo:block/maceta_geranios"
+    },
+    "facing=east": {
+      "model": "puebloyparamo:block/maceta_geranios",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "puebloyparamo:block/maceta_geranios",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "puebloyparamo:block/maceta_geranios",
+      "y": 270
+    }
+  }
+}

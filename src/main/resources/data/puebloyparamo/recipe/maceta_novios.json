@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FFF",
+    "BDB",
+    " B "
+  ],
+  "key": {
+    "F": "minecraft:pink_tulip",
+    "B": "minecraft:brick",
+    "D": "minecraft:dirt"
+  },
+  "result": {
+    "id": "puebloyparamo:maceta_novios",
+    "count": 2
+  }
+}

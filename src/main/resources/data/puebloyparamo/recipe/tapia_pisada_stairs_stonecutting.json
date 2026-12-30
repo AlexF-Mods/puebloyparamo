@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "puebloyparamo:tapia_pisada",
+  "result": {
+    "id": "puebloyparamo:tapia_pisada_stairs",
+    "count": 1
+  }
+}

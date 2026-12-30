@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "puebloyparamo:letrero_fonda"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "puebloyparamo:blocks/letrero_fonda"
+}

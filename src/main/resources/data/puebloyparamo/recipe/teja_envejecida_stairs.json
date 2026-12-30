@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "T  ",
+    "TT ",
+    "TTT"
+  ],
+  "key": {
+    "T": "puebloyparamo:teja_envejecida"
+  },
+  "result": {
+    "id": "puebloyparamo:teja_envejecida_stairs",
+    "count": 4
+  }
+}

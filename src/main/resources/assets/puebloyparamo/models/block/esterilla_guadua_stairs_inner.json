@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "puebloyparamo:block/esterilla_guadua",
+    "top": "puebloyparamo:block/esterilla_guadua",
+    "side": "puebloyparamo:block/esterilla_guadua"
+  }
+}

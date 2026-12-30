@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "puebloyparamo:block/letrero_fonda"
+    },
+    "facing=east": {
+      "model": "puebloyparamo:block/letrero_fonda",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "puebloyparamo:block/letrero_fonda",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "puebloyparamo:block/letrero_fonda",
+      "y": 270
+    }
+  }
+}

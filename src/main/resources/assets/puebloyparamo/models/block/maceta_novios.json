@@ -1,0 +1,178 @@
+{
+  "parent": "minecraft:block/block",
+  "gui_light": "front",
+  "textures": {
+    "particle": "puebloyparamo:block/macetero",
+    "pot": "puebloyparamo:block/macetero",
+    "flower": "puebloyparamo:block/flores_novios"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        2,
+        10
+      ],
+      "to": [
+        15,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "#pot"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "texture": "#pot"
+        },
+        "east": {
+          "uv": [
+            2,
+            0,
+            7,
+            6
+          ],
+          "texture": "#pot"
+        },
+        "west": {
+          "uv": [
+            2,
+            0,
+            7,
+            6
+          ],
+          "texture": "#pot"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            16,
+            14
+          ],
+          "texture": "#pot"
+        },
+        "down": {
+          "uv": [
+            0,
+            2,
+            16,
+            6
+          ],
+          "texture": "#pot"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        9.5
+      ],
+      "to": [
+        16,
+        10,
+        9.5
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            1,
+            16,
+            11
+          ],
+          "texture": "#flower"
+        },
+        "south": {
+          "uv": [
+            0,
+            1,
+            16,
+            11
+          ],
+          "texture": "#flower"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        6,
+        12.5
+      ],
+      "to": [
+        16,
+        16,
+        12.5
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            10
+          ],
+          "texture": "#flower"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            10
+          ],
+          "texture": "#flower"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        6,
+        14.5
+      ],
+      "to": [
+        16,
+        14,
+        14.5
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            1,
+            0,
+            9
+          ],
+          "texture": "#flower"
+        },
+        "south": {
+          "uv": [
+            16,
+            1,
+            0,
+            9
+          ],
+          "texture": "#flower"
+        }
+      }
+    }
+  ]
+}

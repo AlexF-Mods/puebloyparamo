@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TTT",
+    "TMT",
+    "TTT"
+  ],
+  "key": {
+    "T": "puebloyparamo:teja_barro",
+    "M": "minecraft:moss_block"
+  },
+  "result": {
+    "id": "puebloyparamo:teja_envejecida",
+    "count": 8
+  }
+}

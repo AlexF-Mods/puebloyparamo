@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": "puebloyparamo:tapia_pisada"
+  },
+  "result": {
+    "id": "puebloyparamo:tapia_pisada_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "puebloyparamo:zocalo_colonial"
+    },
+    "title": {
+      "translate": "advancements.puebloyparamo.root.title"
+    },
+    "description": {
+      "translate": "advancements.puebloyparamo.root.description"
+    },
+    "frame": "task",
+    "background": "puebloyparamo:block/bahareque_encalado",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

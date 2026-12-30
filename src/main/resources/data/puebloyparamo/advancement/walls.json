@@ -1,0 +1,35 @@
+{
+  "parent": "puebloyparamo:root",
+  "display": {
+    "icon": {
+      "id": "puebloyparamo:bahareque"
+    },
+    "title": {
+      "translate": "advancements.puebloyparamo.walls.title"
+    },
+    "description": {
+      "translate": "advancements.puebloyparamo.walls.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "puebloyparamo:bahareque",
+              "puebloyparamo:tapia_pisada"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ]
+}

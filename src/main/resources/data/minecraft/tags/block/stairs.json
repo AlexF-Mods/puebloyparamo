@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "puebloyparamo:bahareque_stairs",
+    "puebloyparamo:bahareque_encalado_stairs",
+    "puebloyparamo:tapia_pisada_stairs",
+    "puebloyparamo:teja_envejecida_stairs",
+    "puebloyparamo:esterilla_guadua_stairs",
+    "puebloyparamo:teja_barro_stairs",
+    "puebloyparamo:adoquin_colonial_stairs"
+  ]
+}

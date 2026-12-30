@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "puebloyparamo:teja_envejecida",
+  "result": {
+    "id": "puebloyparamo:teja_envejecida_stairs",
+    "count": 1
+  }
+}

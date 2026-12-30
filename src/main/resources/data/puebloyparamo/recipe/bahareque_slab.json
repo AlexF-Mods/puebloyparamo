@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": "puebloyparamo:bahareque"
+  },
+  "result": {
+    "id": "puebloyparamo:bahareque_slab",
+    "count": 6
+  }
+}

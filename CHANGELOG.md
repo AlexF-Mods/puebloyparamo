@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.1.0] - Sin publicar
+### Añadido
+- 37 bloques: tapia pisada, teja envejecida, guadua y esterilla, escaleras y losas de bahareque, y más colores de zócalo, balcón y puerta.
+- Ventanas coloniales con reja y contraventanas que se abren.
+- Seis letreros de tienda con dibujo: tienda, taller, fonda, panadería, sombrerería y música.
+- Ocho logros.
+- Macetas de balcón con geranios, novios y margaritas.
+- Los aldeanos y animales rodean las ventanas y las macetas en vez de intentar atravesarlas.
+- Etiquetas `stairs` y `slabs` para las escaleras y losas que ya existían.
+
 ## [2.0.0] - Sin publicar
 ### Cambiado
 - El mod queda solo con la arquitectura. Las sillas Rimax y la hamaca pasan a `homestead`; la olla de barro y sus platos, a `gastronomia`; el picó y los discos, a `musicacriolla`. Con esos mods instalados, los mundos existentes conservan todo.

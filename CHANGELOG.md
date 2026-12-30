@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.2.0] - Sin publicar
+### Añadido
+- Cortinas metálicas de local y garaje en cuatro colores, que se enrollan enteras con un clic o con redstone.
+
 ## [2.1.0] - Sin publicar
 ### Añadido
 - 37 bloques: tapia pisada, teja envejecida, guadua y esterilla, escaleras y losas de bahareque, y más colores de zócalo, balcón y puerta.

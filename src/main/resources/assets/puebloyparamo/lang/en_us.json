@@ -67,5 +67,9 @@
   "block.puebloyparamo.letrero_fonda": "Eatery Sign",
   "block.puebloyparamo.letrero_panaderia": "Bakery Sign",
   "block.puebloyparamo.letrero_sombreros": "Hatter Sign",
-  "block.puebloyparamo.letrero_musica": "Music Sign"
+  "block.puebloyparamo.letrero_musica": "Music Sign",
+  "block.puebloyparamo.cortina_metalica": "Rolling Shutter",
+  "block.puebloyparamo.cortina_metalica_azul": "Blue Rolling Shutter",
+  "block.puebloyparamo.cortina_metalica_verde": "Green Rolling Shutter",
+  "block.puebloyparamo.cortina_metalica_roja": "Red Rolling Shutter"
 }

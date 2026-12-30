@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "puebloyparamo:cortina_metalica_azul"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "puebloyparamo:blocks/cortina_metalica_azul"
+}

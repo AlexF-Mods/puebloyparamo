@@ -208,6 +208,11 @@ public final class ModBlocks {
     public static final Block LETRERO_SOMBREROS = shopSign("letrero_sombreros");
     public static final Block LETRERO_MUSICA = shopSign("letrero_musica");
 
+    public static final Block CORTINA_METALICA = shutter("cortina_metalica", MapColor.METAL);
+    public static final Block CORTINA_METALICA_AZUL = shutter("cortina_metalica_azul", MapColor.COLOR_BLUE);
+    public static final Block CORTINA_METALICA_VERDE = shutter("cortina_metalica_verde", MapColor.COLOR_GREEN);
+    public static final Block CORTINA_METALICA_ROJA = shutter("cortina_metalica_roja", MapColor.COLOR_RED);
+
     private static Block stairs(String name, Block base) {
         return register(name, props -> new StairBlock(base.defaultBlockState(), props), BlockBehaviour.Properties.ofFullCopy(base));
     }
@@ -232,6 +237,14 @@ public final class ModBlocks {
                 .noOcclusion()
                 .sound(SoundType.WOOD)
                 .ignitedByLava());
+    }
+
+    private static Block shutter(String name, MapColor color) {
+        return register(name, RollingShutterBlock::new, BlockBehaviour.Properties.of()
+                .mapColor(color)
+                .strength(2.5F, 6.0F)
+                .noOcclusion()
+                .sound(SoundType.METAL));
     }
 
     private static Block flowerBox(String name) {

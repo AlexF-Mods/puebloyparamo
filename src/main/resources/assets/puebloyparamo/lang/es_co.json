@@ -67,5 +67,9 @@
   "block.puebloyparamo.letrero_fonda": "Letrero de fonda",
   "block.puebloyparamo.letrero_panaderia": "Letrero de panadería",
   "block.puebloyparamo.letrero_sombreros": "Letrero de sombrerería",
-  "block.puebloyparamo.letrero_musica": "Letrero de música"
+  "block.puebloyparamo.letrero_musica": "Letrero de música",
+  "block.puebloyparamo.cortina_metalica": "Cortina metálica",
+  "block.puebloyparamo.cortina_metalica_azul": "Cortina metálica azul",
+  "block.puebloyparamo.cortina_metalica_verde": "Cortina metálica verde",
+  "block.puebloyparamo.cortina_metalica_roja": "Cortina metálica roja"
 }

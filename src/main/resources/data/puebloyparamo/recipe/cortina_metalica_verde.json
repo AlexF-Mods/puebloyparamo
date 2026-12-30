@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "D",
+    "C"
+  ],
+  "key": {
+    "D": "minecraft:green_dye",
+    "C": "puebloyparamo:cortina_metalica"
+  },
+  "result": {
+    "id": "puebloyparamo:cortina_metalica_verde",
+    "count": 1
+  }
+}

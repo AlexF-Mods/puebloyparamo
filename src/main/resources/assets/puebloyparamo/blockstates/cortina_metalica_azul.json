@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,open=false,top=false": {
+      "model": "puebloyparamo:block/cortina_metalica_azul"
+    },
+    "facing=north,open=false,top=true": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_top"
+    },
+    "facing=north,open=true,top=false": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_open"
+    },
+    "facing=north,open=true,top=true": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_open_top"
+    },
+    "facing=east,open=false,top=false": {
+      "model": "puebloyparamo:block/cortina_metalica_azul",
+      "y": 90
+    },
+    "facing=east,open=false,top=true": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_top",
+      "y": 90
+    },
+    "facing=east,open=true,top=false": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_open",
+      "y": 90
+    },
+    "facing=east,open=true,top=true": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_open_top",
+      "y": 90
+    },
+    "facing=south,open=false,top=false": {
+      "model": "puebloyparamo:block/cortina_metalica_azul",
+      "y": 180
+    },
+    "facing=south,open=false,top=true": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_top",
+      "y": 180
+    },
+    "facing=south,open=true,top=false": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_open",
+      "y": 180
+    },
+    "facing=south,open=true,top=true": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_open_top",
+      "y": 180
+    },
+    "facing=west,open=false,top=false": {
+      "model": "puebloyparamo:block/cortina_metalica_azul",
+      "y": 270
+    },
+    "facing=west,open=false,top=true": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_top",
+      "y": 270
+    },
+    "facing=west,open=true,top=false": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_open",
+      "y": 270
+    },
+    "facing=west,open=true,top=true": {
+      "model": "puebloyparamo:block/cortina_metalica_azul_open_top",
+      "y": 270
+    }
+  }
+}

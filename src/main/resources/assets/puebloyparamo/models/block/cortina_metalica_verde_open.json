@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "puebloyparamo:block/cortina_metalica_verde",
+    "slats": "puebloyparamo:block/cortina_metalica_verde",
+    "roll": "puebloyparamo:block/cortina_metalica_verde_rollo"
+  },
+  "elements": []
+}

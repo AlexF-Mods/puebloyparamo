@@ -375,6 +375,32 @@ def sign(kind, paint, art):
             box([6.5, 12, 15], [9.5, 16, 16], 'sign', {'*': [0, 12, 3, 16]})]})
 
 
+def shutter(block, paint):
+    """Lámina de listones acanalados que se repite sin costuras; la fila de abajo de la textura es la tapa del rollo."""
+    rows = []
+    for y in range(16):
+        shade = (26, 8, -8, -34)[y % 4]
+        rows.append([(*(max(0, min(255, c + shade + ((x * 5 + y * 11) % 7 - 3))) for c in paint), 255) for x in range(16)])
+    write_png(f'block/{block}', rows)
+    rows = []
+    for y in range(16):
+        for_roll = (30, 14, 0, -14, -30, -44)[min(5, y)]
+        rows.append([(*(max(0, min(255, (c + 70) // 2 + for_roll - (24 if x in (0, 15) else 0))) for c in paint), 255) for x in range(16)])
+    write_png(f'block/{block}_rollo', rows)
+    textures = {'particle': f'{ID}:block/{block}', 'slats': f'{ID}:block/{block}', 'roll': f'{ID}:block/{block}_rollo'}
+    panel = box([0, 0, 7], [16, 16, 9], 'slats', {'north': [0, 0, 16, 16], 'south': [0, 0, 16, 16], '*': [0, 0, 2, 16],
+                                                  'up': [0, 0, 16, 2], 'down': [0, 12, 16, 14]})
+    roll = box([0, 11, 5], [16, 16, 11], 'roll', {'north': [0, 0, 16, 5], 'south': [0, 0, 16, 5], '*': [0, 0, 6, 5],
+                                                  'up': [0, 0, 16, 3], 'down': [0, 4, 16, 7]})
+    for suffix, elements in (('', [panel]), ('_top', [panel, roll]), ('_open_top', [roll]), ('_open', [])):
+        dump(f'{ASSETS}models/block/{block}{suffix}.json', {'parent': 'minecraft:block/block', 'textures': textures, 'elements': elements})
+    dump(f'{ASSETS}blockstates/{block}.json', {'variants': {
+        f'facing={facing},open={str(opened).lower()},top={str(top).lower()}': {
+            'model': f'{ID}:block/{block}' + ('_open' if opened else '') + ('_top' if top else ''), **({'y': y} if y else {})}
+        for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))
+        for opened in (False, True) for top in (False, True)}})
+
+
 def facing_variants(name, opens):
     variants = {}
     for facing, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
@@ -534,6 +560,19 @@ def build():
         tag('mineable/axe', block)
         shaped(block, 2, ['NNN', 'PXP', 'PPP'], N='minecraft:iron_nugget', P='#minecraft:planks', X=extra)
         name(block, es, en)
+
+    for color, paint in (('', (150, 154, 160)), ('azul', COLORS['azul']), ('verde', COLORS['verde']), ('roja', COLORS['roja'])):
+        block = 'cortina_metalica' + ('_' + color if color else '')
+        shutter(block, paint)
+        item(block, f'block/{block}_top')
+        drops_itself(block)
+        tag('mineable/pickaxe', block)
+        if color:
+            shaped(block, 1, ['D', 'C'], D=f'minecraft:{dyes[color]}_dye', C=f'{ID}:cortina_metalica')
+            name(block, f'Cortina metálica {color}', f'{english[color]} Rolling Shutter')
+        else:
+            shaped(block, 6, ['NIN', 'NIN', 'NRN'], N='minecraft:iron_nugget', I='minecraft:iron_ingot', R='minecraft:redstone')
+            name(block, 'Cortina metálica', 'Rolling Shutter')
 
     tag('stairs', 'teja_barro_stairs', 'adoquin_colonial_stairs')
     tag('slabs', 'teja_barro_slab', 'adoquin_colonial_slab')

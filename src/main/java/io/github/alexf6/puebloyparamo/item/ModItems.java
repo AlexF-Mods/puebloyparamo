@@ -87,6 +87,10 @@ public final class ModItems {
     public static final Item LETRERO_PANADERIA = registerBlockItem(ModBlocks.LETRERO_PANADERIA, FUNCTIONAL_ITEMS);
     public static final Item LETRERO_SOMBREROS = registerBlockItem(ModBlocks.LETRERO_SOMBREROS, FUNCTIONAL_ITEMS);
     public static final Item LETRERO_MUSICA = registerBlockItem(ModBlocks.LETRERO_MUSICA, FUNCTIONAL_ITEMS);
+    public static final Item CORTINA_METALICA = registerBlockItem(ModBlocks.CORTINA_METALICA, FUNCTIONAL_ITEMS);
+    public static final Item CORTINA_METALICA_AZUL = registerBlockItem(ModBlocks.CORTINA_METALICA_AZUL, FUNCTIONAL_ITEMS);
+    public static final Item CORTINA_METALICA_VERDE = registerBlockItem(ModBlocks.CORTINA_METALICA_VERDE, FUNCTIONAL_ITEMS);
+    public static final Item CORTINA_METALICA_ROJA = registerBlockItem(ModBlocks.CORTINA_METALICA_ROJA, FUNCTIONAL_ITEMS);
 
     private ModItems() {
     }

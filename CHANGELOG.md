@@ -4,7 +4,7 @@
 ### Añadido
 - Cortinas metálicas de local y garaje en cuatro colores, que se enrollan enteras con un clic o con redstone.
 ### Corregido
-- La lluvia y la nieve atravesaban las paredes, los pisos y la cumbrera de teja en Minecraft 26.3.
+- La lluvia y la nieve atravesaban las paredes, los pisos, la cumbrera de teja, las ventanas, las cortinas metálicas, los faroles y las macetas en Minecraft 26.3.
 
 ## [2.1.0] - Sin publicar
 ### Añadido

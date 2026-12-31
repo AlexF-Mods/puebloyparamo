@@ -54,16 +54,19 @@ class ResourcesTest {
         }
     }
 
-    /** Desde 26.3 la lluvia y la aparición de criaturas usan esta etiqueta, no la forma del bloque. */
+    /**
+     * Desde 26.3 la lluvia usa esta etiqueta, no la forma del bloque. Escaleras, losas, muros, balcones, cercas y puertas
+     * ya van en las etiquetas de vanilla; los letreros no tienen colisión.
+     */
     @Test
-    void rainDoesNotFallThroughFullBlocks() throws IOException {
-        String tag = Files.readString(ROOT.resolve("data/minecraft/tags/block/blocks_motion_no_leaves.json"));
+    void onlyShopSignsLetTheRainThrough() throws IOException {
+        String tags = "";
+        for (String tag : List.of("blocks_motion_no_leaves", "stairs", "slabs", "walls", "fences", "wooden_doors")) {
+            tags += Files.readString(ROOT.resolve("data/minecraft/tags/block/" + tag + ".json"));
+        }
         for (Path file : jsonFiles(ASSETS.resolve("blockstates"))) {
             String name = file.getFileName().toString().replace(".json", "");
-            // Las piezas con escalera son bloques completos; las escaleras y losas ya van en las etiquetas de vanilla
-            boolean full = Files.exists(ASSETS.resolve("blockstates/" + name + "_stairs.json"))
-                    || name.startsWith("zocalo_") || name.equals("guadua");
-            assertEquals(full, tag.contains("\"" + ID + ":" + name + "\""), name);
+            assertEquals(!name.startsWith("letrero_"), tags.contains("\"" + ID + ":" + name + "\""), name);
         }
     }
 

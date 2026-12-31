@@ -2,11 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "III",
+    " H ",
     "ITI",
     "III"
   ],
   "key": {
+    "H": "minecraft:iron_ingot",
     "I": "minecraft:iron_nugget",
     "T": "minecraft:torch"
   },

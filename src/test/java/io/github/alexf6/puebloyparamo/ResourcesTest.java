@@ -54,6 +54,19 @@ class ResourcesTest {
         }
     }
 
+    /** Desde 26.3 la lluvia y la aparición de criaturas usan esta etiqueta, no la forma del bloque. */
+    @Test
+    void rainDoesNotFallThroughFullBlocks() throws IOException {
+        String tag = Files.readString(ROOT.resolve("data/minecraft/tags/block/blocks_motion_no_leaves.json"));
+        for (Path file : jsonFiles(ASSETS.resolve("blockstates"))) {
+            String name = file.getFileName().toString().replace(".json", "");
+            // Las piezas con escalera son bloques completos; las escaleras y losas ya van en las etiquetas de vanilla
+            boolean full = Files.exists(ASSETS.resolve("blockstates/" + name + "_stairs.json"))
+                    || name.startsWith("zocalo_") || name.equals("guadua");
+            assertEquals(full, tag.contains("\"" + ID + ":" + name + "\""), name);
+        }
+    }
+
     @Test
     void everyBlockDropsSomething() throws IOException {
         for (Path file : jsonFiles(ASSETS.resolve("blockstates"))) {

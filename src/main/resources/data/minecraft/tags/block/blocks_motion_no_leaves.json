@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "puebloyparamo:teja_barro",
+    "puebloyparamo:teja_envejecida",
+    "puebloyparamo:bahareque",
+    "puebloyparamo:bahareque_encalado",
+    "puebloyparamo:tapia_pisada",
+    "puebloyparamo:zocalo_colonial",
+    "puebloyparamo:zocalo_rojo",
+    "puebloyparamo:zocalo_verde",
+    "puebloyparamo:zocalo_amarillo",
+    "puebloyparamo:adoquin_colonial",
+    "puebloyparamo:guadua",
+    "puebloyparamo:esterilla_guadua"
+  ]
+}
